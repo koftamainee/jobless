@@ -17,6 +17,7 @@ html {
   font-size: 112.5%;
   font-size-adjust: ex-height 0.53;
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   line-height: var(--line-height);
 }
 
@@ -42,6 +43,7 @@ body {
 .site-header .name { font-size: 1.2em; }
 .site-header nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 2ch;
   margin-inline-start: auto;
 }
@@ -56,6 +58,7 @@ main :is(p, ul, ol, dl, h1, h2, h3) { max-width: 55ch; }
 .page {
   max-width: 60ch;
   margin-inline: auto;
+  overflow-wrap: anywhere;
 }
 
 .profile-intro {
@@ -74,10 +77,9 @@ main :is(p, ul, ol, dl, h1, h2, h3) { max-width: 55ch; }
 .profile-intro p:last-child { margin-bottom: 0; }
 
 @media (max-width: 30rem) {
-  .profile-intro { grid-template-columns: 1fr; }
-  .profile-avatar {
-    width: min(40%, 8rem);
-  }
+  html { font-size: 100%; }
+  .profile-intro { gap: 0.75rem; }
+  .site-header nav { gap: 1ch; }
 }
 
 h1, h2, h3 {
