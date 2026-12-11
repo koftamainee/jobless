@@ -1,0 +1,100 @@
+#+title: Interests | David Friev (koftamainee)
+#+description: Personal interests and photos from David Friev (koftamainee).
+
+#+begin_export html
+<section class="misc-section" aria-labelledby="interests">
+#+end_export
+
+** Interests
+:PROPERTIES:
+:CUSTOM_ID: interests
+:END:
+
+*** Video games & game design
+
+I love playing video games and figuring out what makes them fun. That’s one of the reasons I started building [[file:projects.org::#mantle][Mantle]], my own game. I also play osu!.
+
+[[https://steamcommunity.com/id/koftamainee/][Steam]] · [[https://osu.ppy.sh/users/37436034][osu!]]
+
+*** Japan
+
+I’m interested in everything from anime and manga to Japanese cars and landscapes. I’m learning Japanese at the moment.
+
+*** Music
+
+I went to music school and play guitar and piano. I’m also into music theory, especially figuring out why a melody or chord progression sounds the way it does.
+
+*** Cars
+
+I like working on cars and understanding how they’re built, from what each part does to why the engineers designed it that way.
+
+*** Aviation
+
+I’d love to earn a private pilot license and eventually own a plane.
+
+#+begin_export html
+</section>
+<section class="misc-section" aria-labelledby="photography">
+#+end_export
+
+** Photography
+:PROPERTIES:
+:CUSTOM_ID: photography
+:END:
+
+#+begin_export html
+<div class="photo-carousel" tabindex="0" role="region" aria-label="Photo gallery">
+  <div class="photo-slides">
+    <img src="media/pictures/photo-01.jpg" width="2560" height="1709" loading="lazy" alt="An orange duck spreading its wings on green water">
+    <img src="media/pictures/photo-02.jpg" width="2560" height="1709" loading="lazy" alt="Two orange ducks swimming side by side">
+    <img src="media/pictures/photo-03.jpg" width="2560" height="1708" loading="lazy" alt="Lilacs overlooking a stone balustrade in the city">
+    <img src="media/pictures/photo-04.jpg" width="2560" height="1708" loading="lazy" alt="Horse sculptures behind jets of water in a fountain">
+    <img src="media/pictures/photo-05.jpg" width="2560" height="1708" loading="lazy" alt="City buildings and towers across the river under a cloudy sky">
+    <img src="media/pictures/photo-06.jpg" width="1280" height="854" loading="lazy" alt="People walking through a brightly lit plaza at night">
+    <img src="media/pictures/photo-07.jpg" width="1280" height="854" loading="lazy" alt="A riverside promenade lit by street lamps at dusk">
+  </div>
+</div>
+#+end_export
+
+#+attr_html: :class photo-gear
+*Camera* · Nikon D3400\\
+*Lenses* · AF-P DX NIKKOR 18-55mm f/3.5-5.6G VR and AF-S NIKKOR 50mm f/1.8G
+
+#+begin_export html
+</section>
+<section class="misc-section" aria-labelledby="getting-into-programming">
+#+end_export
+
+** How I Got Into Programming
+:PROPERTIES:
+:CUSTOM_ID: getting-into-programming
+:END:
+
+I got curious about Python around eighth grade. I didn’t have a computer back then, so I followed YouTube tutorials and wrote code on my phone. Once I got a laptop, I finished [[https://stepik.org/course/58852/][a Python course on Stepik]]. Then I got hooked on C and kept writing it until I started university.
+
+We studied C in our first semester, and I started learning Go on my own at the same time. In our second semester, we switched to C++. I’ve been writing Go and C++ ever since.
+
+I’ve been keeping an eye on Rust, and I like what I’ve seen so far. My game is the only systems programming project I’m working on right now, and I prefer writing it in C++. I’m happy to stick with the game for now.
+
+#+begin_export html
+</section>
+<section class="misc-section" aria-labelledby="my-setup">
+#+end_export
+
+** My Setup
+:PROPERTIES:
+:CUSTOM_ID: my-setup
+:END:
+
+- *CPU* · AMD Ryzen 7 8845HS
+- *GPU* · AMD Radeon 780M (integrated)
+- *RAM* · 16 GB
+- *OS* · Windows 11 and Arch Linux with Niri (dual boot)
+
+I spend about 90% of my coding time in Doom Emacs. For quick edits in the terminal, I reach for Neovim. On Windows, I usually use Visual Studio or a JetBrains IDE.
+
+[[https://github.com/koftamainee/dotfiles][My dotfiles on GitHub]]
+
+#+begin_export html
+</section>
+#+end_export

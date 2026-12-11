@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{{.Marker}}
+<html lang="{{.Language}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+{{if .Description}}  <meta name="description" content="{{.Description}}">
+{{end}}  <link rel="canonical" href="{{.Canonical}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono&family=Open+Sans:wght@300&display=swap" rel="stylesheet">
+{{if .Resume}}  <link rel="alternate" hreflang="en" href="https://koftamainee.ru/resume.html">
+  <link rel="alternate" hreflang="ru" href="https://koftamainee.ru/resume-ru.html">
+{{end}}  <link rel="icon" type="image/png" sizes="64x64" href="{{.Prefix}}favicon.png">
+  <link rel="stylesheet" href="{{.Prefix}}assets/style.css{{if .Resume}}?v=2{{end}}">
+{{if .Profile}}{{template "profile-schema.html" .}}{{end}}  <script src="{{.Prefix}}assets/back-to-top.js" defer></script>
+{{if .Photos}}  <script src="assets/photo-carousel.js" defer></script>
+{{end}}</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="name" href="{{.Prefix}}./">koftamainee</a>
+      <nav aria-label="{{.NavLabel}}">
+{{range .Navigation}}        <a href="{{.URL}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>
+{{end}}      </nav>
+    </header>
+
+    <main{{if .MainClass}} class="{{.MainClass}}"{{end}}>
+{{.Content}}
+    </main>
+{{template "footer.html" .}}
+  </div>
+  <button class="back-to-top" type="button" aria-label="{{.TopLabel}}" inert>↑</button>
+</body>
+</html>

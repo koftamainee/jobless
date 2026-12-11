@@ -1,3 +1,7 @@
 #+TITLE: i am jobless
 
 @koftamainee's awesome website
+
+Build with ~go run tools/build-site.go~. Emacs with Org is required.
+Install Pygments to highlight source blocks at build time. If ~pygmentize~
+is unavailable, code is exported as plain text.

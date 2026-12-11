@@ -1,0 +1,73 @@
+#+title: David Friev (koftamainee) | Resume
+#+description: Resume of David Friev (koftamainee), a software developer in Moscow interested in backend development with Go and C/C++.
+
+#+begin_export html
+<div class="resume-heading">
+#+end_export
+
+* Resume
+
+#+begin_export html
+<nav class="resume-languages" aria-label="Resume language">
+    <a href="resume.html" hreflang="en" lang="en" aria-current="page" aria-label="English">EN</a>
+    <span aria-hidden="true">/</span>
+    <a href="resume-ru.html" hreflang="ru" lang="ru" aria-label="Русский">RU</a>
+  </nav>
+</div>
+#+end_export
+
+Welcome to my resume! It consists of two parts. The first part is the fun bit: it’s about what kind of developer I am, what I enjoy about building software, and how I work through problems. In the second part, things get a little drier as I cover my skills, education, and how to get in touch. You can switch between English and Russian at the top of the page.
+
+** [[#narrative][About me]]
+:PROPERTIES:
+:CUSTOM_ID: narrative
+:END:
+
+I’m a third-year Applied Mathematics and Computer Science student in Moscow, looking for a junior role or internship in Go or C/C++.
+
+*Backend development is my main focus.* What draws me to backend work is figuring out how data flows through a system and how services should interact. Over time, I’d like to grow into a software architecture role by getting hands-on experience building and running backend systems.
+
+*I think best when I can see how the pieces fit together.* When a solution doesn’t come to me right away or I need to think through an architecture, I grab my drawing tablet, open Excalidraw, and sketch how the application works and how data moves through it. This helps a lot!
+
+*I have quite an extensive background in low-level development.* I spent a lot of time writing system code for Linux, for Arduino and Raspberry Pi. These days, most of my low-level work is in game engine development, and higher-level product development is where I’m focusing most of my time now.
+
+*I LOVE programming languages.* I’m interested in how compilers work and how they’re built. I’m especially drawn to programming language design. I like thinking about which language design choices help programmers express their ideas clearly in code and which could be improved. I enjoy comparing how other languages solve the same problems.
+
+*I like taking systems apart to see how they work.* A question about how a service handles a request can send me from application code all the way down to how Linux schedules threads.
+
+*I’m interested in computer vision.* I got started by experimenting with object detection on a Raspberry Pi a long time ago. I’m now exploring how hypergraph neural networks can detect objects using data from event cameras as part of a diploma thesis.
+
+-----
+
+** [[#contacts][Contacts]]
+:PROPERTIES:
+:CUSTOM_ID: contacts
+:END:
+
+- Name :: David Friev
+- GitHub :: [[https://github.com/koftamainee][https://github.com/koftamainee]]
+- Email :: [[mailto:dev@koftamainee.ru][dev@koftamainee.ru]]
+- Telegram :: [[https://t.me/koftamainee][@koftamainee]]
+
+** [[#competencies][Core Competencies]]
+:PROPERTIES:
+:CUSTOM_ID: competencies
+:END:
+
+- *Software design:* Designing modular software systems, defining component boundaries, interfaces, and data flows.
+- *Backend development:* Designing and implementing backend services, network APIs, data models, and concurrent data processing pipelines.
+- *Systems programming:* Memory management, multithreading, synchronization, inter-process communication, and resource management.
+- *Software infrastructure:* Containerization, service orchestration, deployment automation, and Linux system administration.
+- *Programming languages:* Go, C, and C++. Familiar with Rust and Python.
+
+** [[#education][Education]]
+:PROPERTIES:
+:CUSTOM_ID: education
+:END:
+
+Kosygin State University of Russia, Moscow\\
+Applied Mathematics and Computer Science, 2024–2028 (expected)
+
+-----
+
+I publish nearly all of my personal projects on [[https://github.com/koftamainee][GitHub]] under the MIT or Apache 2.0 license. I write about the ones I find most interesting on my [[file:projects.org][projects page]].
