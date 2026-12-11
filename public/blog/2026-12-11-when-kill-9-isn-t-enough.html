@@ -34,7 +34,7 @@
         </header>
 
 <p>
-Every Unix tutorial ends with the same last resort: if a process won't die, <code>kill -9</code> it. SIGKILL can't be caught, blocked or ignored, so it always works. Until the day it doesn't. In early May, 2026, I watched <code>kill -9</code> do absolutely nothing to the Docker daemon on my first VPS. This is the story of how got there.
+Every Unix tutorial ends with the same last resort: if a process won't die, <code>kill -9</code> it. SIGKILL can't be caught, blocked or ignored, so it always works. Until the day it doesn't. In early May, 2026, I watched <code>kill -9</code> do absolutely nothing to the Docker daemon on my first VPS. This is the story of how I got there.
 </p>
 <h2>The setup</h2>
 <p>
@@ -154,7 +154,7 @@ I don't really know. The server was unreachable when it mattered, and I had no m
 </p>
 
 <p>
-The machine had far less memory than my containers wanted. When that happens, the kernel starts throwing away page cache, including the code pages of running programs and memory-mapped files, and every time a process needs one of them back, it has to read it from disk again. On a slow disk, every running programm spends its time waiting. This is called thrashing. A thrashing machine looks hung rather than dead, and the OOM killer doesn't really show up that fast. Docker daemon was caught in the middle of some I/O when everything stalled, so it ended up in D and no signal could reach it. The order of symptoms fits too: the frontend degraded first, then SSH, then Docker. But that's my reading, not a verified fact.
+The machine had far less memory than my containers wanted. When that happens, the kernel starts throwing away page cache, including the code pages of running programs and memory-mapped files, and every time a process needs one of them back, it has to read it from disk again. On a slow disk, every running program spends its time waiting. This is called thrashing. A thrashing machine looks hung rather than dead, and the OOM killer doesn't really show up that fast. Docker daemon was caught in the middle of some I/O when everything stalled, so it ended up in D and no signal could reach it. The order of symptoms fits too: the frontend degraded first, then SSH, then Docker. But that's my reading, not a verified fact.
 </p>
 <h2>But 25 goroutines should not use so much memory, right?</h2>
 <p>
@@ -162,7 +162,7 @@ Right. A goroutine starts with a few kilobytes of stack, so 25 of them are nothi
 </p>
 
 
-<figure id="org8a9813d">
+<figure id="org44ba450">
 <img src="images/docker-stats.png" alt="docker-stats.png">
 
 <figcaption><span class="figure-number">Figure 1: </span><code>docker stats</code> on the server after reboot.</figcaption>
