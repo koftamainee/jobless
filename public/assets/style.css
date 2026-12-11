@@ -80,7 +80,15 @@ main :is(p, ul, ol, dl, h1, h2, h3) { max-width: 55ch; }
 @media (max-width: 30rem) {
   html { font-size: 100%; }
   .profile-intro { gap: 0.75rem; }
-  .site-header nav { gap: 1ch; }
+  .site-header {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5ch;
+    font-size: clamp(0.65rem, 3.5vw, 1rem);
+    white-space: nowrap;
+  }
+  .site-header .name { font-size: 1em; }
+  .site-header nav { flex-wrap: nowrap; gap: 0.65ch; }
 }
 
 h1, h2, h3 {
@@ -402,4 +410,14 @@ hr { border: 0; border-top: 1px solid var(--rule); }
   body { background: #fff; font-size: 11pt; }
   .site-header, .site-footer, .resume-languages, .back-to-top { display: none; }
   a { color: inherit; border-bottom: 0; }
+}
+
+@media (max-width: 30rem) {
+  .site-footer {
+    flex-wrap: nowrap;
+    gap: 1ch;
+    font-size: clamp(0.7rem, 3.5vw, 1rem);
+    white-space: nowrap;
+  }
+  .site-footer a:has(svg) { gap: 0.2em; }
 }
