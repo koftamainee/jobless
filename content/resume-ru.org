@@ -1,5 +1,5 @@
 #+title: Давид Фриев (koftamainee) | Резюме
-#+description: Резюме Давида Фриева (koftamainee), разработчика из Москвы. Навыки, образование и проекты на Go и C/C++.
+#+description: Резюме Давида Фриева (koftamainee).
 #+language: ru
 
 #+begin_export html

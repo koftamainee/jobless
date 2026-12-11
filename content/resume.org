@@ -1,5 +1,5 @@
-#+title: David Friev (koftamainee) | Resume
-#+description: Resume of David Friev (koftamainee), a software developer in Moscow interested in backend development with Go and C/C++.
+#+title: Resume
+#+description: Resume of David Friev (koftamainee).
 
 #+begin_export html
 <div class="resume-heading">

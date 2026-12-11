@@ -1,5 +1,5 @@
-#+title: David Friev (koftamainee) | Software Developer
-#+description: Personal website of David Friev (koftamainee), a software developer based in Moscow. Explore my projects and read my resume in English or Russian.
+#+title: koftamainee | Software developer
+#+description: Personal website of David Friev (koftamainee).
 
 * Hi there!
 

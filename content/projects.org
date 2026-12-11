@@ -1,5 +1,5 @@
-#+title: Projects | David Friev (koftamainee)
-#+description: Personal software projects by David Friev (koftamainee), including a game engine, a search engine and open-source tools.
+#+title: Projects
+#+description: Personal software projects by koftamainee.
 
 * Projects
 

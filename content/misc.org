@@ -1,5 +1,5 @@
-#+title: Interests | David Friev (koftamainee)
-#+description: Personal interests and photos from David Friev (koftamainee).
+#+title: Misc info
+#+description: Personal interests and othe misc information
 
 #+begin_export html
 <section class="misc-section" aria-labelledby="interests">

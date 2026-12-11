@@ -188,7 +188,6 @@ func renderPage(templates *template.Template, doc document, path string, body te
 	switch {
 	case isPost:
 		data.Prefix, data.MainClass = "../", "blog"
-		data.Title += " | koftamainee"
 	case isArchive:
 		data.Prefix, data.MainClass = "../", "blog"
 	case doc.slug == "index":
