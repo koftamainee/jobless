@@ -27,6 +27,7 @@ var keyword = regexp.MustCompile("(?i)^#\\+(title|description|date|language):\\s
 
 type document struct {
 	path, slug, title, description, language, body string
+	titleHTML                                      template.HTML
 	date                                           time.Time
 }
 
@@ -114,15 +115,19 @@ func exportOrg(docs []document) error {
 	if err != nil {
 		return fmt.Errorf("Org export failed: %w", err)
 	}
-	var bodies []string
-	if err := json.Unmarshal(data, &bodies); err != nil {
+	var exported []struct {
+		Title, TitleHTML, Body string
+	}
+	if err := json.Unmarshal(data, &exported); err != nil {
 		return fmt.Errorf("decode Org export: %w", err)
 	}
-	if len(bodies) != len(docs) {
-		return fmt.Errorf("Org export returned %d fragments for %d files", len(bodies), len(docs))
+	if len(exported) != len(docs) {
+		return fmt.Errorf("Org export returned %d documents for %d files", len(exported), len(docs))
 	}
 	for i := range docs {
-		docs[i].body = bodies[i]
+		docs[i].title = exported[i].Title
+		docs[i].titleHTML = template.HTML(exported[i].TitleHTML)
+		docs[i].body = exported[i].Body
 	}
 	return nil
 }
@@ -143,7 +148,8 @@ type page struct {
 }
 
 type entry struct {
-	Title, Date, DisplayDate, Path string
+	TitleHTML               template.HTML
+	Date, DisplayDate, Path string
 }
 
 type postPage struct {
@@ -235,7 +241,7 @@ func build() error {
 	output := make(map[string]template.HTML)
 	var entries []entry
 	for index, doc := range posts {
-		item := entry{doc.title, doc.date.Format(time.DateOnly), doc.date.Format("Jan 2, 2006"), doc.slug + ".html"}
+		item := entry{doc.titleHTML, doc.date.Format(time.DateOnly), doc.date.Format("Jan 2, 2006"), doc.slug + ".html"}
 		entries = append(entries, item)
 		data := postPage{
 			entry: item,

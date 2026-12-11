@@ -2,10 +2,12 @@
 
 (require 'json)
 (require 'ox-html)
+(require 'ox-ascii)
 
 (defun jobless-org-headline (headline contents info)
   "Render HEADLINE and CONTENTS without Org's section wrappers."
-  (let* ((level (min 6 (org-element-property :level headline)))
+  (let* ((level (min 6 (+ (org-element-property :level headline)
+                         (1- (plist-get info :html-toplevel-hlevel)))))
          (id (org-element-property :CUSTOM_ID headline))
          (attributes (if id (format " id=\"%s\"" (org-html-encode-plain-text id)) "")))
     (format "<h%d%s>%s</h%d>\n%s"
@@ -13,11 +15,26 @@
             (org-export-data (org-element-property :title headline) info)
             level (or contents ""))))
 
+(defun jobless-org-highlight (code language)
+  "Return Pygments HTML for CODE in LANGUAGE when available."
+  (when-let* ((program (and language (executable-find "pygmentize"))))
+    (with-temp-buffer
+      (insert code)
+      (let ((coding-system-for-read 'utf-8-unix)
+            (coding-system-for-write 'utf-8-unix))
+        (when (equal 0 (call-process-region
+                        (point-min) (point-max) program t (list t nil) nil
+                        "-l" language "-f" "html"
+                        "-O" "nowrap=True,classprefix=syntax-,stripnl=False"))
+          (string-remove-suffix "\n" (buffer-string)))))))
+
 (defun jobless-org-src-block (block _contents _info)
   "Render BLOCK as code for the site's existing styles."
-  (format "<pre><code>%s</code></pre>\n"
-          (org-html-encode-plain-text
-           (car (org-export-unravel-code block)))))
+  (let ((code (car (org-export-unravel-code block)))
+        (language (org-element-property :language block)))
+    (format "<pre><code>%s</code></pre>\n"
+            (or (jobless-org-highlight code language)
+                (org-html-encode-plain-text code)))))
 
 (defun jobless-org-section (_section contents _info)
   "Keep CONTENTS in the hand-authored HTML containers."
@@ -29,7 +46,7 @@
                      (src-block . jobless-org-src-block)))
 
 (defun jobless-org-export-file (file)
-  "Export the Org body in FILE to an HTML fragment."
+  "Export the Org title and body in FILE."
   (let ((file (expand-file-name file)))
     (with-temp-buffer
       (setq default-directory (file-name-directory file)
@@ -38,12 +55,20 @@
       (let ((org-export-use-babel nil)
             (org-html-htmlize-output-type nil))
         (delay-mode-hooks (org-mode))
-        (org-export-as 'jobless-html nil nil t
-                       '(:with-toc nil :section-numbers nil :with-title nil
-                         :headline-levels 6 :html-doctype "html5"
-                         :html-html5-fancy t))))))
+        (let* ((blog-directory (expand-file-name "content/blog/" command-line-default-directory))
+               (top-level (if (file-in-directory-p file blog-directory) 2 1))
+               (options (list :with-toc nil :section-numbers nil :with-title nil
+                              :headline-levels 6 :html-doctype "html5"
+                              :html-html5-fancy t :html-toplevel-hlevel top-level))
+               (html-info (org-export-get-environment 'jobless-html nil options))
+               (ascii-info (org-export-get-environment
+                            'ascii nil '(:ascii-verbatim-format "%s")))
+               (title (plist-get html-info :title)))
+          `((title . ,(org-export-data-with-backend title 'ascii ascii-info))
+            (titleHTML . ,(org-export-data-with-backend title 'jobless-html html-info))
+            (body . ,(org-export-as 'jobless-html nil nil t options))))))))
 
-;; Emit one JSON array so Python can pair the fragments with the input paths.
+;; Emit one JSON array in the same order as the input paths.
 (let ((files command-line-args-left)
       (coding-system-for-write 'utf-8-unix))
   (setq command-line-args-left nil)
