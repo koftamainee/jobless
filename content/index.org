@@ -1,0 +1,22 @@
+#+title: David Friev (koftamainee) | Software Developer
+#+description: Personal website of David Friev (koftamainee), a software developer based in Moscow. Explore my projects and read my resume in English or Russian.
+
+* Hi there!
+
+#+begin_export html
+<div class="profile-intro">
+<figure>
+  <img class="profile-avatar" src="https://avatars.githubusercontent.com/u/101657535?v=4&amp;s=256"
+       alt="GitHub avatar" width="128" height="128">
+</figure>
+<div>
+#+end_export
+
+I'm a developer living in Moscow, and a third-year university student.
+
+I'm currently looking for a job. In my spare time, I'm building a game from scratch.
+
+#+begin_export html
+</div>
+</div>
+#+end_export

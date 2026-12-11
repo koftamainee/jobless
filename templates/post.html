@@ -1,0 +1,16 @@
+      <article class="blog-post">
+        <header>
+          <h1>{{.Title}}</h1>
+          <time class="date" datetime="{{.Date}}">{{.DisplayDate}}</time>
+        </header>
+
+{{.Body}}      </article>
+
+      <footer class="post-footer">
+        <a href="./">← Back to all posts</a>
+{{if or .Previous .Next}}        <nav class="post-navigation" aria-label="Adjacent posts">
+{{if .Previous}}          <a href="{{.Previous}}" rel="prev">← Previous post</a>
+{{end}}{{if .Next}}          <a href="{{.Next}}" rel="next">Next post →</a>
+{{end}}        </nav>
+{{end}}
+      </footer>
