@@ -1,9 +1,41 @@
 ;;; export-org.el --- Export site content with Org -*- lexical-binding: t; -*-
+;;
+;; Copyright (C) 2026 koftamainee
+;;
+;; Author: koftamainee <dev@koftamainee.ru>
+;; Maintainer: koftamainee <dev@koftamainee.ru>
+;; Created: December 11, 2026
+;; Modified: December 12, 2026
+;; Version: 0.0.3
+;; Keywords: hypermedia, tools
+;; Homepage: https://github.com/koftamainee/jobless
+;; Package-Requires: ((emacs "26.1"))
+;;
+;; This file is not part of GNU Emacs.
+;;
+;;; Commentary:
+;;
+;; Export Org files in batch mode as a JSON array containing their
+;; plain-text titles, HTML titles, and HTML bodies.  Use Pygments
+;; for source blocks when the pygmentize executable is available.
+;;
+;;; History:
+;;
+;; 0.0.1 (2026-12-11, bc7eb09)
+;;   Added batch export of Org bodies as HTML fragments in JSON.
+;; 0.0.2 (2026-12-11, 048adee)
+;;   Added plain-text and HTML titles to JSON records, adjusted blog
+;;   heading levels, and added optional Pygments highlighting.
+;; 0.0.3 (2026-12-12, 1d631ed)
+;;   Made Org-generated references deterministic.
+;;
+;;; Code:
 
 (require 'cl-lib)
 (require 'json)
 (require 'ox-html)
 (require 'ox-ascii)
+(require 'subr-x)
 
 (defun jobless-org-headline (headline contents info)
   "Render HEADLINE and CONTENTS without Org's section wrappers."
@@ -80,3 +112,6 @@
       (coding-system-for-write 'utf-8-unix))
   (setq command-line-args-left nil)
   (princ (json-encode (vconcat (mapcar #'jobless-org-export-file files)))))
+
+(provide 'export-org)
+;;; export-org.el ends here
