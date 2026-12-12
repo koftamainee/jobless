@@ -1,5 +1,6 @@
 ;;; export-org.el --- Export site content with Org -*- lexical-binding: t; -*-
 
+(require 'cl-lib)
 (require 'json)
 (require 'ox-html)
 (require 'ox-ascii)
@@ -64,9 +65,15 @@
                (ascii-info (org-export-get-environment
                             'ascii nil '(:ascii-verbatim-format "%s")))
                (title (plist-get html-info :title)))
-          `((title . ,(org-export-data-with-backend title 'ascii ascii-info))
-            (titleHTML . ,(org-export-data-with-backend title 'jobless-html html-info))
-            (body . ,(org-export-as 'jobless-html nil nil t options))))))))
+          ;; Org normally chooses random references for figures and link targets.
+          (let ((next-reference 0))
+            (cl-letf (((symbol-function 'org-export-new-reference)
+                       (lambda (references)
+                         (while (rassq (cl-incf next-reference) references))
+                         next-reference)))
+              `((title . ,(org-export-data-with-backend title 'ascii ascii-info))
+                (titleHTML . ,(org-export-data-with-backend title 'jobless-html html-info))
+                (body . ,(org-export-as 'jobless-html nil nil t options))))))))))
 
 ;; Emit one JSON array in the same order as the input paths.
 (let ((files command-line-args-left)
