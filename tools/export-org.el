@@ -21,12 +21,12 @@
 ;;
 ;;; History:
 ;;
-;; 0.0.1 (2026-12-11, bc7eb09)
+;; 0.0.1 (2026-12-11)
 ;;   Added batch export of Org bodies as HTML fragments in JSON.
-;; 0.0.2 (2026-12-11, 048adee)
+;; 0.0.2 (2026-12-11)
 ;;   Added plain-text and HTML titles to JSON records, adjusted blog
 ;;   heading levels, and added optional Pygments highlighting.
-;; 0.0.3 (2026-12-12, 1d631ed)
+;; 0.0.3 (2026-12-12)
 ;;   Made Org-generated references deterministic.
 ;;
 ;;; Code:
@@ -40,7 +40,7 @@
 (defun jobless-org-headline (headline contents info)
   "Render HEADLINE and CONTENTS without Org's section wrappers."
   (let* ((level (min 6 (+ (org-element-property :level headline)
-                         (1- (plist-get info :html-toplevel-hlevel)))))
+                          (1- (plist-get info :html-toplevel-hlevel)))))
          (id (org-element-property :CUSTOM_ID headline))
          (attributes (if id (format " id=\"%s\"" (org-html-encode-plain-text id)) "")))
     (format "<h%d%s>%s</h%d>\n%s"
