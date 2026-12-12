@@ -22,12 +22,6 @@ async function discoverPhotos() {
     // Static hosts may disable directory listings.
   }
 
-  try {
-    const response = await fetch(new URL("photos.json", photoFolder), { cache: "no-cache" });
-    if (response.ok) return photoURLs(await response.json());
-  } catch {
-    // Keep the photos already in the HTML if discovery is unavailable.
-  }
   return [];
 }
 
