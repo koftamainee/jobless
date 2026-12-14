@@ -179,7 +179,7 @@ I wanted something like JSON for the definitions, options, and other data files 
 
 Here’s what a shader definition looks like in MDL.
 
-#+begin_src text
+#+begin_src mdl
 shader pbr
 stages {
   vertex {

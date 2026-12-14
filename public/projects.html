@@ -200,17 +200,17 @@ I wanted something like JSON for the definitions, options, and other data files 
 Here’s what a shader definition looks like in MDL.
 </p>
 
-<pre class="project-code"><code>shader pbr
-stages {
-  vertex {
-    src shaders/pbr.slang
-    entry vs_main
-  }
-  fragment {
-    src shaders/pbr.slang
-    entry fs_main
-  }
-}</code></pre>
+<pre class="project-code"><code><span class="syntax-nv">shader</span><span class="syntax-w"> </span><span class="syntax-nv">pbr</span><span class="syntax-w">
+</span><span class="syntax-nv">stages</span><span class="syntax-w"> </span><span class="syntax-p">{</span><span class="syntax-w">
+  </span><span class="syntax-nv">vertex</span><span class="syntax-w"> </span><span class="syntax-p">{</span><span class="syntax-w">
+    </span><span class="syntax-nv">src</span><span class="syntax-w"> </span><span class="syntax-nv">shaders/pbr.slang</span><span class="syntax-w">
+    </span><span class="syntax-nv">entry</span><span class="syntax-w"> </span><span class="syntax-nv">vs_main</span><span class="syntax-w">
+  </span><span class="syntax-p">}</span><span class="syntax-w">
+  </span><span class="syntax-nv">fragment</span><span class="syntax-w"> </span><span class="syntax-p">{</span><span class="syntax-w">
+    </span><span class="syntax-nv">src</span><span class="syntax-w"> </span><span class="syntax-nv">shaders/pbr.slang</span><span class="syntax-w">
+    </span><span class="syntax-nv">entry</span><span class="syntax-w"> </span><span class="syntax-nv">fs_main</span><span class="syntax-w">
+  </span><span class="syntax-p">}</span><span class="syntax-w">
+</span><span class="syntax-p">}</span></code></pre>
 
 <p>
 The language repository contains the Tree-sitter grammar and a C# parser. Later I wrote MDL.hpp, a C++23 parser and writer in a separate repository for use in Mantle, where parsing time and memory usage matter. The engine can supply its own allocator and load a definition directly into a C++ struct with <code>MDL::Load&lt;Shader&gt;(text)</code>.

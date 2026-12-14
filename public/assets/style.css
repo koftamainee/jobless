@@ -207,6 +207,12 @@ hr { border: 0; border-top: 1px solid var(--rule); }
 .post-code :is(.syntax-m, .syntax-mi, .syntax-mf, .syntax-mh) { color: #924215; }
 .post-code :is(.syntax-nb, .syntax-nf, .syntax-nt, .syntax-nv) { color: #235d80; }
 
+.project-code :is(.syntax-kc, .syntax-p) { color: #713c86; }
+.project-code .syntax-c1 { color: #655c52; }
+.project-code .syntax-s2 { color: #34643b; }
+.project-code .syntax-m { color: #924215; }
+.project-code .syntax-nv { color: #235d80; }
+
 .blog :not(pre) > code { white-space: nowrap; }
 .blog h1, .blog h2 { line-height: 1.15; }
 .blog-post ul { list-style-type: disc; }
