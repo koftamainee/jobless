@@ -5,6 +5,6 @@ hosted on koftamainee.ru via github pages
 development build at dev.koftamainee.ru via cloudflare pages
 
 -----
-Build with ~go run tools/build-site.go~. Emacs with Org is required.
-Install Pygments to highlight source blocks at build time. If ~pygmentize~
-is unavailable, code is exported as plain text.
+build with ~go run tools/build-site.go~. macs with org-mode is required.
+
+optional: install ~pygmentize~ to do syntax highlitging
