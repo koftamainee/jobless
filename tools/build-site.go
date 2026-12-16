@@ -247,10 +247,10 @@ func build() error {
 			Body:  template.HTML(strings.ReplaceAll(doc.body, "<pre><code", "<pre class=\"post-code\" tabindex=\"0\"><code")),
 		}
 		if index > 0 {
-			data.Previous = posts[index-1].slug + ".html"
+			data.Next = posts[index-1].slug + ".html"
 		}
 		if index+1 < len(posts) {
-			data.Next = posts[index+1].slug + ".html"
+			data.Previous = posts[index+1].slug + ".html"
 		}
 		body, err := render(templates, "post", data)
 		if err != nil {
