@@ -6,8 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{.Title}}</title>
 {{if .Description}}  <meta name="description" content="{{.Description}}">
-{{end}}  <link rel="canonical" href="{{.Canonical}}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+{{end}}{{if .NoIndex}}  <meta name="robots" content="noindex">
+{{else}}  <link rel="canonical" href="{{.Canonical}}">
+{{end}}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono&family=Open+Sans:wght@300&display=swap" rel="stylesheet">
 {{if .Resume}}  <link rel="alternate" hreflang="en" href="https://koftamainee.ru/resume.html">
