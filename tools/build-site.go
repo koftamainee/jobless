@@ -142,7 +142,7 @@ type page struct {
 	Language, Title, Description, Canonical, Prefix string
 	EditURL                                         string
 	MainClass, NavLabel, TopLabel                   string
-	Profile, Resume, Photos                         bool
+	Profile, Resume, Photos, NoIndex                bool
 	Navigation                                      []navLink
 	Content                                         template.HTML
 }
@@ -190,6 +190,8 @@ func renderPage(templates *template.Template, doc document, path string, body te
 		data.Prefix, data.MainClass = "../", "blog"
 	case isArchive:
 		data.Prefix, data.MainClass = "../", "blog"
+	case path == "404.html":
+		data.Prefix, data.NoIndex = "/", true
 	case doc.slug == "index":
 		data.Profile = true
 	case doc.slug == "resume" || doc.slug == "resume-ru":
@@ -296,7 +298,7 @@ func writeSite(output map[string]template.HTML) error {
 	sitemap.WriteString("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n")
 	fmt.Fprintf(&sitemap, "  <url>\n    <loc>%s</loc>\n  </url>\n", site)
 	for _, path := range paths {
-		if path != "index.html" {
+		if path != "index.html" && path != "404.html" {
 			fmt.Fprintf(&sitemap, "  <url>\n    <loc>%s</loc>\n  </url>\n", canonicalURL(path))
 		}
 	}
