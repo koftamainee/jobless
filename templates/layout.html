@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="{{.Prefix}}assets/theme.js"></script>
   <title>{{.Title}}</title>
 {{if .Description}}  <meta name="description" content="{{.Description}}">
 {{end}}{{if .NoIndex}}  <meta name="robots" content="noindex">
@@ -14,7 +15,7 @@
 {{if .Resume}}  <link rel="alternate" hreflang="en" href="https://koftamainee.ru/resume.html">
   <link rel="alternate" hreflang="ru" href="https://koftamainee.ru/resume-ru.html">
 {{end}}  <link rel="icon" type="image/png" sizes="64x64" href="{{.Prefix}}favicon.png">
-  <link rel="stylesheet" href="{{.Prefix}}assets/style.css{{if .Resume}}?v=2{{end}}">
+  <link rel="stylesheet" href="{{.Prefix}}assets/style.css?v=3">
 {{if .Profile}}{{template "profile-schema.html" .}}{{end}}  <script src="{{.Prefix}}assets/back-to-top.js" defer></script>
 {{if .Photos}}  <script src="assets/photo-carousel.js" defer></script>
 {{end}}</head>
@@ -24,7 +25,16 @@
       <a class="name" href="{{.Prefix}}./">koftamainee</a>
       <nav aria-label="{{.NavLabel}}">
 {{range .Navigation}}        <a href="{{.URL}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>
-{{end}}      </nav>
+{{end}}        <button class="theme-toggle" type="button" aria-label="{{if eq .Language "ru"}}Тёмная тема{{else}}Dark mode{{end}}" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+            <g class="sun">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+          </svg>
+        </button>
+      </nav>
     </header>
 
     <main{{if .MainClass}} class="{{.MainClass}}"{{end}}>
