@@ -1,0 +1,109 @@
+#+title: =struct= Is Just a Function in Disguise
+#+date: 2026-12-20 19:51:46
+#+description: I borrowed features from Zig and Jai to create quite interesting concept in Nigh.
+
+You know that thing called generics? I've been thinking about how to implement them in [[https://github.com/koftamainee/Onyx][Nigh]]. I think I can get away with skipping the whole thing. Well, almost.
+
+I borrowed one idea from Zig and another from Jai, put them together and ended up with what I think is a pretty powerful concept.
+
+* A generic function
+
+I like the way Jai lets you introduce a type parameter right where you first need it. Say I want to find the larger of two numbers:
+
+#+begin_src cpp
+Max :: fn(a: $T, b: T) -> T {
+    return if a > b { a } else { b }
+}
+
+a := Max(5, 2)
+#+end_src
+
+The compiler figures out ~T~ from the type of the first argument. The second argument has to be of the same type, and so does the return value. That's why there's a dollar sign only on the first ~T~.
+
+What if I want to specify the type myself?
+
+#+begin_src cpp
+Max :: fn($T: Type, a: T, b: T) -> T {
+    return if a > b { a } else { b }
+}
+
+b := Max(i32, 5, 2)
+#+end_src
+
+I moved the dollar sign to the other side of the colon. In ~a: $T~ the compiler has to figure out the type of ~a~. In ~$T: Type~ I already know the type of ~T~. It's ~Type~. What the compiler needs to know at compile time is its value, in this case ~i32~.
+
+* So what does ~Vector~ return?
+
+This is where I borrowed an idea from Zig. If I can pass a type to a function, I can just as well return one.
+
+#+begin_src cpp
+Vector :: fn($T: Type, $N: usize) -> Type {
+    return struct {
+        Data: [N]T
+    }
+}
+#+end_src
+
+Both arguments have to be known at compile time. One of them happens to be a type, the other one is just an integer. Call ~Vector(f32, 3)~ and you get back a struct with a single field, ~Data: [3]f32~.
+
+This works, but I don't really want to write ~return struct~ every time I need a generic struct. So here's some syntactic sugar (now it looks exactly like in Jai btw):
+
+#+begin_src cpp
+Vector :: struct(T, N: usize) {
+    Data: [N]T
+}
+#+end_src
+
+The compiler can turn this into the function above. All the parameters are known at compile time, and if I omit the type of a parameter, it defaults to ~Type~.
+
+* What about unions?
+
+#+begin_src cpp
+Result :: union(T, E) {
+    Ok(T),
+    Err(E),
+}
+#+end_src
+
+Same thing:
+
+#+begin_src cpp
+Result :: fn($T: Type, $E: Type) -> Type {
+    return union {
+        Ok(T),
+        Err(E),
+    }
+}
+#+end_src
+
+* One more thing
+
+There's a funny question I now have to answer. How many different struct types are there in the following code?
+
+#+begin_src cpp
+Vec3  :: Vector(f32, 3)
+Point :: Vector(f32, 3)
+#+end_src
+
+I'd say one. But I just called a function twice and each time it hit ~return struct~. Did I just create two different types?
+
+I'd expect ~Vector(f32, 3)~ to return the same type both times. But then I thought of a much simpler example:
+
+#+begin_src cpp
+Distance :: i32
+#+end_src
+
+How many types are there now? Well, obviously two. The whole reason I bothered to define ~Distance~ in the first place was to keep myself from passing, say, a temperature to a function that expects a distance.
+
+So why did I expect ~::~ to give me a new type here and just another name for an existing type a few lines earlier?
+
+I decided to make ~::~ work the same way in both cases. Both calls to ~Vector(f32, 3)~ return the same type, but the declarations give me two distinct types, ~Vec3~ and ~Point~.
+
+I borrowed this distinction from Go. In Go, ~type Distance int32~ defines a new type. Add a single equals sign and ~type Distance = int32~ just gives ~int32~ another name.
+
+In Nigh I went with the keyword ~alias~. So if all I want is to save myself the trouble of typing ~Vector(f32, 3)~ all over the place, I can write
+
+#+begin_src cpp
+Vec3 :: alias Vector(f32, 3)
+#assert Vec3 == Vector(f32, 3)
+#+end_src
