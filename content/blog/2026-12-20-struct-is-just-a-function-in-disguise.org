@@ -2,7 +2,7 @@
 #+date: 2026-12-20 19:51:46
 #+description: I borrowed features from Zig and Jai to create quite interesting concept in Nigh.
 
-You know that thing called generics? I've been thinking about how to implement them in [[https://github.com/koftamainee/Onyx][Nigh]]. I think I can get away with skipping the whole thing. Well, almost.
+You know that thing called generics? I've been thinking about how to implement them in [[https://tangled.org/koftamainee.ru/Onyx][Nigh]]. I think I can get away with skipping the whole thing. Well, almost.
 
 I borrowed one idea from Zig and another from Jai, put them together and ended up with what I think is a pretty powerful concept.
 
