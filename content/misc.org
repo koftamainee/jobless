@@ -93,7 +93,7 @@ I’ve been keeping an eye on Rust, and I like what I’ve seen so far. My game 
 
 I spend about 90% of my coding time in Doom Emacs. For quick edits in the terminal, I reach for Neovim. On Windows, I usually use Visual Studio or a JetBrains IDE.
 
-[[https://github.com/koftamainee/dotfiles][My dotfiles on GitHub]]
+[[https://tangled.org/koftamainee.ru/dotfiles][My dotfiles on Tangled]]
 
 #+begin_export html
 </section>

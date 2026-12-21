@@ -3,7 +3,7 @@
 
 * Projects
 
-You can find all my projects on [[https://github.com/koftamainee?tab=repositories][GitHub]]. Here are a few I think are worth a closer look.
+You can find my projects on [[https://github.com/koftamainee?tab=repositories][GitHub]] and [[https://tangled.org/koftamainee.ru][Tangled]]. Here are a few I think are worth a closer look.
 
 #+begin_export html
 <article class="project">
